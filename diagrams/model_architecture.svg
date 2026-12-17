@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 910" font-family="Times New Roman, serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#333"/>
+    </marker>
+    <linearGradient id="embedGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8F0FE"/>
+      <stop offset="100%" stop-color="#D2E3FC"/>
+    </linearGradient>
+    <linearGradient id="blockGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF3E0"/>
+      <stop offset="100%" stop-color="#FFE0B2"/>
+    </linearGradient>
+    <linearGradient id="normGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8F5E9"/>
+      <stop offset="100%" stop-color="#C8E6C9"/>
+    </linearGradient>
+    <linearGradient id="headGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3E5F5"/>
+      <stop offset="100%" stop-color="#E1BEE7"/>
+    </linearGradient>
+    <linearGradient id="ioGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5F5F5"/>
+      <stop offset="100%" stop-color="#E0E0E0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">Figure 1: ShonaGPT Model Architecture (153K Parameters)</text>
+
+  <!-- Input tokens -->
+  <rect x="230" y="50" width="260" height="40" rx="6" fill="url(#ioGrad)" stroke="#888" stroke-width="1.5"/>
+  <text x="360" y="75" text-anchor="middle" font-size="13" fill="#333">Input Token IDs  [BOS, c₁, c₂, ..., cₙ]</text>
+
+  <!-- Arrow -->
+  <line x1="360" y1="90" x2="360" y2="115" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Token Embedding + Pos Embedding side by side -->
+  <rect x="130" y="120" width="200" height="42" rx="6" fill="url(#embedGrad)" stroke="#4285F4" stroke-width="1.5"/>
+  <text x="230" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#1A73E8">Token Embedding</text>
+  <text x="230" y="154" text-anchor="middle" font-size="10" fill="#555">E_tok ∈ ℝ⁵⁰ˣ⁶⁴ (tied with LM Head)</text>
+
+  <rect x="390" y="120" width="200" height="42" rx="6" fill="url(#embedGrad)" stroke="#4285F4" stroke-width="1.5"/>
+  <text x="490" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#1A73E8">Position Embedding</text>
+  <text x="490" y="154" text-anchor="middle" font-size="10" fill="#555">E_pos ∈ ℝ³²ˣ⁶⁴</text>
+
+  <!-- Plus circle -->
+  <circle cx="360" cy="190" r="14" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="360" y="195" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">+</text>
+  <line x1="230" y1="162" x2="230" y2="183" stroke="#333" stroke-width="1.2"/>
+  <line x1="230" y1="183" x2="346" y2="183" stroke="#333" stroke-width="1.2"/>
+  <line x1="490" y1="162" x2="490" y2="183" stroke="#333" stroke-width="1.2"/>
+  <line x1="490" y1="183" x2="374" y2="183" stroke="#333" stroke-width="1.2"/>
+
+  <!-- Dropout -->
+  <line x1="360" y1="204" x2="360" y2="225" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="280" y="230" width="160" height="30" rx="6" fill="#FAFAFA" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="360" y="250" text-anchor="middle" font-size="11" fill="#666">Dropout (p=0.1)</text>
+
+  <!-- Arrow to transformer block -->
+  <line x1="360" y1="260" x2="360" y2="285" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Transformer Block (big dashed box with ×3 label) -->
+  <rect x="110" y="290" width="500" height="390" rx="10" fill="none" stroke="#E65100" stroke-width="2" stroke-dasharray="8,4"/>
+  <rect x="525" y="290" width="85" height="26" rx="4" fill="#E65100"/>
+  <text x="567" y="308" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">× 3 Layers</text>
+  <text x="360" y="312" text-anchor="middle" font-size="14" font-weight="bold" fill="#BF360C">Transformer Block</text>
+
+  <!-- RMSNorm 1 -->
+  <rect x="260" y="325" width="200" height="32" rx="6" fill="url(#normGrad)" stroke="#388E3C" stroke-width="1.5"/>
+  <text x="360" y="346" text-anchor="middle" font-size="12" font-weight="bold" fill="#2E7D32">RMSNorm</text>
+
+  <line x1="360" y1="357" x2="360" y2="375" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Multi-Head Attention -->
+  <rect x="185" y="380" width="350" height="55" rx="6" fill="url(#blockGrad)" stroke="#E65100" stroke-width="1.5"/>
+  <text x="360" y="401" text-anchor="middle" font-size="12" font-weight="bold" fill="#BF360C">Multi-Head Causal Self-Attention</text>
+  <text x="360" y="418" text-anchor="middle" font-size="10" fill="#555">H=4 heads, d_h=16 | Fused QKV ∈ ℝ⁶⁴ˣ¹⁹² | Causal mask</text>
+  <text x="360" y="431" text-anchor="middle" font-size="10" fill="#555">Attention dropout (p=0.1) + Residual dropout (p=0.1)</text>
+
+  <!-- Residual connection 1 -->
+  <circle cx="360" cy="460" r="14" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="360" y="465" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">+</text>
+  <line x1="360" y1="435" x2="360" y2="446" stroke="#333" stroke-width="1.5"/>
+  <!-- residual skip line -->
+  <line x1="120" y1="325" x2="120" y2="460" stroke="#4285F4" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="120" y1="460" x2="346" y2="460" stroke="#4285F4" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="115" y="395" text-anchor="end" font-size="10" fill="#4285F4" transform="rotate(-90,115,395)">residual</text>
+
+  <line x1="360" y1="474" x2="360" y2="492" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- RMSNorm 2 -->
+  <rect x="260" y="497" width="200" height="32" rx="6" fill="url(#normGrad)" stroke="#388E3C" stroke-width="1.5"/>
+  <text x="360" y="518" text-anchor="middle" font-size="12" font-weight="bold" fill="#2E7D32">RMSNorm</text>
+
+  <line x1="360" y1="529" x2="360" y2="547" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- MLP -->
+  <rect x="200" y="552" width="320" height="50" rx="6" fill="url(#blockGrad)" stroke="#E65100" stroke-width="1.5"/>
+  <text x="360" y="573" text-anchor="middle" font-size="12" font-weight="bold" fill="#BF360C">Feed-Forward MLP</text>
+  <text x="360" y="590" text-anchor="middle" font-size="10" fill="#555">Linear(64→256) → GELU → Linear(256→64) → Dropout(0.1)</text>
+
+  <!-- Residual connection 2 -->
+  <circle cx="360" cy="627" r="14" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="360" y="632" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">+</text>
+  <line x1="360" y1="602" x2="360" y2="613" stroke="#333" stroke-width="1.5"/>
+  <line x1="600" y1="497" x2="600" y2="627" stroke="#4285F4" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="600" y1="627" x2="374" y2="627" stroke="#4285F4" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="605" y="565" text-anchor="start" font-size="10" fill="#4285F4" transform="rotate(90,605,565)">residual</text>
+
+  <!-- Arrow out of transformer block -->
+  <line x1="360" y1="641" x2="360" y2="655" stroke="#333" stroke-width="1.5"/>
+
+  <!-- Exit transformer block region -->
+  <line x1="360" y1="680" x2="360" y2="710" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Final RMSNorm -->
+  <rect x="260" y="715" width="200" height="32" rx="6" fill="url(#normGrad)" stroke="#388E3C" stroke-width="1.5"/>
+  <text x="360" y="736" text-anchor="middle" font-size="12" font-weight="bold" fill="#2E7D32">RMSNorm (final)</text>
+
+  <line x1="360" y1="747" x2="360" y2="772" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- LM Head -->
+  <rect x="230" y="777" width="260" height="42" rx="6" fill="url(#headGrad)" stroke="#7B1FA2" stroke-width="1.5"/>
+  <text x="360" y="795" text-anchor="middle" font-size="12" font-weight="bold" fill="#6A1B9A">Linear Projection (LM Head)</text>
+  <text x="360" y="811" text-anchor="middle" font-size="10" fill="#555">ℝ⁶⁴ → ℝ⁵⁰  (weights tied with Token Embedding)</text>
+
+  <!-- Weight tying annotation -->
+  <path d="M 130 141 Q 60 141 60 400 Q 60 795 225 795" fill="none" stroke="#7B1FA2" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="48" y="470" text-anchor="middle" font-size="10" fill="#7B1FA2" transform="rotate(-90,48,470)">weight tying</text>
+
+  <line x1="360" y1="819" x2="360" y2="848" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Softmax output -->
+  <rect x="230" y="853" width="260" height="40" rx="6" fill="url(#ioGrad)" stroke="#888" stroke-width="1.5"/>
+  <text x="360" y="872" text-anchor="middle" font-size="12" fill="#333">Softmax → P(next token | context)</text>
+  <text x="360" y="888" text-anchor="middle" font-size="10" fill="#666">Vocabulary distribution over 50 tokens</text>
+</svg>
